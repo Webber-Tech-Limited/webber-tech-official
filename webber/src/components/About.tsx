@@ -24,15 +24,15 @@ export default function About() {
               >
                 <p className="text-[0.72rem] font-bold uppercase tracking-[0.22em] text-electric-light">Image placeholder</p>
                 <div>
-                <p className="font-display text-4xl font-extrabold tracking-tight">Webber Tech</p>
+                <p className="font-display text-4xl font-bold tracking-[-0.015em]">Webber Tech</p>
                 <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-300">Official image to be added.</p>
                 </div>
               </div>
             )}
           </div>
           <div className="absolute -bottom-5 right-6 rounded-2xl bg-electric px-5 py-4 text-white shadow-card">
-            <p className="font-display text-3xl font-extrabold leading-none">{site.established}</p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">Established</p>
+            <p className="font-sans text-3xl font-extrabold leading-none tabular-nums">{site.established}</p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-white">Established</p>
           </div>
         </div>
 
@@ -61,19 +61,19 @@ export default function About() {
         <div className="mx-auto mt-16 grid max-w-6xl gap-6 px-5 sm:px-6 md:grid-cols-3">
           {site.mission ? (
             <article className="rounded-3xl border border-ink/10 bg-paper p-6">
-              <h3 className="font-display text-xl font-extrabold text-ink">Mission</h3>
+              <h3 className="font-display text-xl font-bold text-ink">Mission</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">{site.mission}</p>
             </article>
           ) : null}
           {site.vision ? (
             <article className="rounded-3xl border border-ink/10 bg-paper p-6">
-              <h3 className="font-display text-xl font-extrabold text-ink">Vision</h3>
+              <h3 className="font-display text-xl font-bold text-ink">Vision</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">{site.vision}</p>
             </article>
           ) : null}
           {site.values.length ? (
             <article className="rounded-3xl border border-ink/10 bg-paper p-6">
-              <h3 className="font-display text-xl font-extrabold text-ink">Core values</h3>
+              <h3 className="font-display text-xl font-bold text-ink">Core values</h3>
               <ul className="mt-3 space-y-1.5 text-sm text-slate-600">
                 {site.values.map((value) => (
                   <li key={value}>{value}</li>

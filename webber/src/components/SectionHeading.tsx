@@ -14,7 +14,7 @@ export default function SectionHeading({ id, eyebrow, title, text, light = false
       </p>
       <h2
         id={id}
-        className={`mt-3 font-display text-[clamp(2rem,4vw,3.35rem)] font-extrabold leading-[1.05] tracking-[-0.03em] ${light ? 'text-white' : 'text-ink'}`}
+        className={`mt-3 font-display text-[clamp(1.85rem,3.6vw,3rem)] font-bold leading-[1.12] tracking-[-0.02em] ${light ? 'text-white' : 'text-ink'}`}
       >
         {title}
       </h2>

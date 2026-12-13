@@ -16,7 +16,7 @@ export default function Contact() {
           <ContactFacts />
         </div>
         <div id="enquiry" className="rounded-[1.75rem] border border-ink/10 bg-white p-6 shadow-card sm:p-8">
-          <h3 className="font-display text-3xl font-extrabold tracking-tight text-ink">Let's talk</h3>
+          <h3 className="font-display text-3xl font-bold tracking-[-0.015em] text-ink">Let's talk</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Send an enquiry to Webber Tech. The form keeps the existing fields and submission flow.
           </p>

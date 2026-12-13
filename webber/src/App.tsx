@@ -21,7 +21,7 @@ export default function App() {
           path="*"
           element={
             <div className="px-5 py-24 text-center">
-              <h1 className="font-display text-4xl font-extrabold text-ink">Page not found</h1>
+              <h1 className="font-display text-4xl font-bold text-ink">Page not found</h1>
               <Link to="/" className="mt-4 inline-block font-bold text-electric-dark underline">
                 Back home
               </Link>

@@ -45,14 +45,14 @@ export default function Navbar() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
         if (visible?.target.id) setActive(visible.target.id)
       },
-      { rootMargin: '-45% 0px -45% 0px', threshold: [0.1, 0.25, 0.5] },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 },
     )
     nodes.forEach((node) => observer.observe(node))
     return () => observer.disconnect()
   }, [pathname])
 
-  const itemClass = (id: string) =>
-    `rounded-lg px-3 py-2 text-sm font-semibold ${
+  const itemClass = (id: string, mobile = false) =>
+    `rounded-lg font-semibold ${mobile ? 'px-3 py-3 text-base' : 'px-3 py-2 text-sm'} ${
       pathname === '/' && active === id ? 'bg-white/10 text-white' : 'text-slate-300 hover:text-white'
     }`
 
@@ -93,13 +93,16 @@ export default function Navbar() {
       </nav>
 
       {open ? (
-        <div id="mobile-navigation" className="border-t border-white/10 bg-navy-900 px-5 py-4 lg:hidden">
+        <div
+          id="mobile-navigation"
+          className="max-h-[calc(100svh-4.5rem)] overflow-y-auto border-t border-white/10 bg-navy-900 px-5 py-4 lg:hidden"
+        >
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {navItems.map((item) => (
               <NavAnchor
                 key={item.id}
                 id={item.id}
-                className={`${itemClass(item.id)} px-3 py-3 text-base`}
+                className={itemClass(item.id, true)}
                 onClick={() => setOpen(false)}
               >
                 {item.label}

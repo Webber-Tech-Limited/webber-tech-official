@@ -10,7 +10,7 @@ export default function Products() {
           id="products-heading"
           eyebrow="02 — Products"
           title="Our Products"
-          text="Psyche-ed, Pearl Petals, and School System. Descriptions and live sites will appear as they are added."
+          text="Psyche-ed, Pearl Petals, and School System — digital products built by Webber Tech."
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (

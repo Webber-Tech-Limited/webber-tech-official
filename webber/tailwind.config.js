@@ -9,7 +9,7 @@ export default {
         electric: { DEFAULT: '#2F6BFF', light: '#9BB6FF', dark: '#1B4ED8' },
       },
       fontFamily: {
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
         display: ['Syne', 'Manrope', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
