@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { site } from '../config/site'
 import { services } from '../data/services'
-import { btnPrimary, field } from '../lib/classes'
+import { btnPrimary, field, fieldError } from '../lib/classes'
 
 type State = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -76,21 +76,21 @@ export default function Enquiry() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-semibold">
+          <label htmlFor="name" className="block text-sm font-semibold text-ink">
             Full name
           </label>
           <input
             id="name"
             name="name"
             autoComplete="name"
-            className={field}
+            className={`${field} ${errors.name ? fieldError : ''}`}
             aria-describedby="name-error"
             aria-invalid={!!errors.name}
           />
           <ErrorText name="name" />
         </div>
         <div>
-          <label htmlFor="email" className="text-sm font-semibold">
+          <label htmlFor="email" className="block text-sm font-semibold text-ink">
             Email address
           </label>
           <input
@@ -98,7 +98,7 @@ export default function Enquiry() {
             name="email"
             type="email"
             autoComplete="email"
-            className={field}
+            className={`${field} ${errors.email ? fieldError : ''}`}
             aria-describedby="email-error"
             aria-invalid={!!errors.email}
           />
@@ -108,13 +108,13 @@ export default function Enquiry() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="org" className="text-sm font-semibold">
+          <label htmlFor="org" className="block text-sm font-semibold text-ink">
             Organization (optional)
           </label>
           <input id="org" name="organization" autoComplete="organization" className={field} />
         </div>
         <div>
-          <label htmlFor="service" className="text-sm font-semibold">
+          <label htmlFor="service" className="block text-sm font-semibold text-ink">
             Service of interest
           </label>
           <select
@@ -135,20 +135,20 @@ export default function Enquiry() {
       </div>
 
       <div>
-        <label htmlFor="budget" className="text-sm font-semibold">
+        <label htmlFor="budget" className="block text-sm font-semibold text-ink">
           Project budget (optional)
         </label>
         <input id="budget" name="budget" className={field} />
       </div>
       <div>
-        <label htmlFor="message" className="text-sm font-semibold">
+        <label htmlFor="message" className="block text-sm font-semibold text-ink">
           Message
         </label>
         <textarea
           id="message"
           name="message"
           rows={5}
-          className={field}
+          className={`${field} ${errors.message ? fieldError : ''}`}
           aria-describedby="message-error"
           aria-invalid={!!errors.message}
         />
@@ -158,8 +158,13 @@ export default function Enquiry() {
       <input name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       <div>
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" name="consent" value="yes" className="mt-1" />
+        <label className="flex items-start gap-2.5 text-sm text-ink">
+          <input
+            type="checkbox"
+            name="consent"
+            value="yes"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/25 accent-electric"
+          />
           <span>
             I agree to the{' '}
             <Link to="/privacy" className="font-semibold text-electric-dark underline">

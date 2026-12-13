@@ -9,12 +9,12 @@ export default function Logo() {
   return (
     <span className="inline-flex items-center gap-2.5">
       <span
-        className="grid h-9 w-9 place-items-center rounded-lg bg-electric font-display text-[0.68rem] font-extrabold tracking-wide text-white"
+        className="grid h-9 w-9 place-items-center rounded-lg bg-electric font-display text-xs font-bold tracking-normal text-white"
         aria-hidden="true"
       >
         WT
       </span>
-      <span className="font-display text-[1.05rem] font-extrabold tracking-tight text-white">Webber Tech</span>
+      <span className="font-display text-[1.05rem] font-bold tracking-[-0.01em] text-white">Webber Tech</span>
     </span>
   )
 }

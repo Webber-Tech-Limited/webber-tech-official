@@ -8,7 +8,7 @@ function Fact({ label, value, href, external }: { label: string; value: string; 
   const shown = value.trim()
   return (
     <li>
-      <span className="text-white/50">{label}: </span>
+      <span className="text-slate-400">{label}: </span>
       {shown && href ? (
         <a
           href={href}

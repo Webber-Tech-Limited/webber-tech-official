@@ -30,12 +30,12 @@ export default function Services() {
                 className="hover-lift flex flex-col rounded-[1.6rem] border border-ink/10 bg-paper p-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-display text-sm font-extrabold text-electric-dark">
+                  <span className="font-sans text-sm font-extrabold tabular-nums text-electric-dark">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <Icon size={20} aria-hidden="true" className="text-ink/50" />
                 </div>
-                <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight tracking-tight text-ink">
+                <h3 className="mt-5 font-display text-2xl font-bold leading-snug tracking-[-0.015em] text-ink">
                   {service.title}
                 </h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{service.text}</p>

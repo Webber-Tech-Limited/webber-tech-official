@@ -23,7 +23,7 @@ function Value({ value, href, external }: { value: string; href: string; externa
 export default function ContactFacts() {
   return (
     <div className="mt-8 rounded-[1.6rem] bg-navy-900 p-6 text-white">
-      <h3 className="font-display text-xl font-extrabold">Reach Webber Tech</h3>
+      <h3 className="font-display text-xl font-bold">Reach Webber Tech</h3>
       <dl className="mt-5 space-y-4">
         {contactItems().map((item) => (
           <div key={item.label}>

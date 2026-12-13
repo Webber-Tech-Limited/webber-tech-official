@@ -4,10 +4,10 @@ import NavAnchor from './NavAnchor'
 import { btnGhost, btnPrimary } from '../lib/classes'
 
 const nodes = [
-  { label: 'Individuals', x: '8%', y: '16%' },
-  { label: 'Businesses', x: '62%', y: '10%' },
-  { label: 'Schools', x: '68%', y: '62%' },
-  { label: 'Institutions', x: '6%', y: '66%' },
+  { label: 'Individuals', pos: 'left-[4%] top-[8%]' },
+  { label: 'Businesses', pos: 'right-[4%] top-[10%]' },
+  { label: 'Schools', pos: 'right-[4%] bottom-[10%]' },
+  { label: 'Institutions', pos: 'left-[4%] bottom-[8%]' },
 ]
 
 export default function Hero() {
@@ -21,7 +21,7 @@ export default function Hero() {
           fetchPriority="high"
         />
       ) : null}
-      <div className="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-900/92 to-navy-800/80" />
+      <div className="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-900/[0.92] to-navy-800/80" />
       <div className="tech-grid pointer-events-none absolute inset-0" />
 
       <div className="relative mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-6xl items-center gap-14 px-5 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:py-20">
@@ -29,7 +29,7 @@ export default function Hero() {
           <p className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-electric-light">Webber Tech</p>
           <h1
             id="home-heading"
-            className="mt-4 max-w-xl font-display text-[clamp(2.6rem,6vw,4.8rem)] font-extrabold leading-[0.96] tracking-[-0.035em]"
+            className="mt-4 max-w-xl font-display text-[clamp(2.2rem,4.5vw,3.75rem)] font-bold leading-[1.08] tracking-[-0.02em]"
           >
             {site.tagline}
           </h1>
@@ -48,8 +48,8 @@ export default function Hero() {
         <div className="relative mx-auto aspect-square w-full max-w-md" aria-hidden="true">
           <div className="absolute inset-6 rounded-full border border-white/10" />
           <div className="spin-slow absolute inset-14 rounded-full border border-dashed border-electric-light/70" />
-          <div className="absolute left-1/2 top-1/2 grid h-32 w-32 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-electric text-center shadow-card">
-            <span className="font-display text-xl font-extrabold leading-tight">
+          <div className="absolute left-1/2 top-1/2 grid h-28 w-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-3xl bg-electric px-2 text-center shadow-card sm:h-32 sm:w-32">
+            <span className="font-display text-base font-bold leading-snug sm:text-lg">
               Webber
               <br />
               Tech
@@ -58,8 +58,7 @@ export default function Hero() {
           {nodes.map((node) => (
             <span
               key={node.label}
-              style={{ left: node.x, top: node.y }}
-              className="absolute rounded-full border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold backdrop-blur"
+              className={`absolute rounded-full border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold backdrop-blur ${node.pos}`}
             >
               {node.label}
             </span>
