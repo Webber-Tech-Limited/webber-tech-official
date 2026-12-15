@@ -42,9 +42,9 @@ export const site = {
     'Responsible technology',
   ],
   domain: '',
-  email: '',
-  phone: '',
-  address: '',
+  email: 'webbertech001@gmail.com',
+  phone: '+254113057490',
+  address: 'Nairobi, Kenya',
   social: {
     github: 'https://github.com/Webber-Tech-Limited',
     linkedin: '',
@@ -52,12 +52,12 @@ export const site = {
     x: '',
   },
   /** Public path to the official logo, e.g. '/images/logo.svg'. Use a light logo on the dark bar. */
-  logoImage: '',
+  logoImage: '/images/webber-tech-logo-black.png',
   /** Public path to the hero background, e.g. '/images/hero.jpg'. */
-  heroImage: '',
-  heroImageAlt: '',
+  heroImage: '/images/hero-1-connected-products.png',
+  heroImageAlt: 'Webber Tech connected products',
   /** Public path to the about image, e.g. '/images/about.jpg'. */
-  aboutImage: '',
+  aboutImage: '/images/about-1.png',
   aboutImageAlt: 'Webber Tech',
   /** Form provider endpoint (Formspree, Getform, or your own API). Leave empty until configured. */
   formEndpoint: '',

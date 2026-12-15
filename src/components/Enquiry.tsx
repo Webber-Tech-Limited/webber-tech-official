@@ -11,7 +11,7 @@ export default function Enquiry() {
   const [state, setState] = useState<State>('idle')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [service, setService] = useState(params.get('service') ?? '')
-  const ready = Boolean(site.formEndpoint)
+  const ready = Boolean(site.formEndpoint || site.email)
 
   useEffect(() => {
     const next = params.get('service')
@@ -32,12 +32,20 @@ export default function Enquiry() {
 
     setState('sending')
     try {
-      const response = await fetch(site.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data),
-      })
-      if (!response.ok) throw new Error('Request failed')
+      if (site.formEndpoint) {
+        const response = await fetch(site.formEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        })
+        if (!response.ok) throw new Error('Request failed')
+      } else if (site.email) {
+        const subject = encodeURIComponent(`Enquiry from ${data.name}`)
+        const body = encodeURIComponent(
+          `Name: ${data.name}\nEmail: ${data.email}\nOrganization: ${data.organization || '-'}\nService: ${data.service || '-'}\nBudget: ${data.budget || '-'}\n\nMessage:\n${data.message}`,
+        )
+        window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
+      }
       setState('sent')
       form.reset()
       setService('')
@@ -59,7 +67,7 @@ export default function Enquiry() {
     <form onSubmit={submit} noValidate className="mt-6 space-y-4">
       {!ready && (
         <p role="status" className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-950">
-          Enquiries can't be sent yet: no form endpoint is configured. Set <code>formEndpoint</code> in{' '}
+          Enquiries can't be sent yet: no form endpoint or company email is configured. Set <code>formEndpoint</code> or <code>email</code> in{' '}
           <code>src/config/site.ts</code>.
         </p>
       )}
