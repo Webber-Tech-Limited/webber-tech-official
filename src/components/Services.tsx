@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { Code2, Compass, Globe, GraduationCap, Sparkles, Workflow, type LucideIcon } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { ArrowRight, Code2, Compass, Globe, GraduationCap, Sparkles, Workflow, type LucideIcon } from 'lucide-react'
 import { services } from '../data/services'
 import SectionHeading from './SectionHeading'
 
@@ -13,6 +13,7 @@ const icons: Record<string, LucideIcon> = {
 }
 
 export default function Services() {
+  const navigate = useNavigate()
   return (
     <section id="services" aria-labelledby="services-heading" className="bg-white py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
@@ -39,12 +40,13 @@ export default function Services() {
                   {service.title}
                 </h3>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{service.text}</p>
-                <Link
-                  to={{ pathname: '/', search: `?service=${service.id}`, hash: '#enquiry' }}
-                  className="mt-6 inline-flex text-sm font-bold text-electric-dark hover:underline"
+                <button
+                  type="button"
+                  onClick={() => navigate(`/?service=${service.id}#enquiry`)}
+                  className="mt-6 inline-flex items-center gap-1 text-sm font-bold text-electric-dark hover:underline"
                 >
-                  Enquire about this service
-                </Link>
+                  Enquire about this service <ArrowRight size={14} aria-hidden="true" />
+                </button>
               </article>
             )
           })}
