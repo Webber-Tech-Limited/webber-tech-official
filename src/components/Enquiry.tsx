@@ -12,6 +12,7 @@ export default function Enquiry() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [service, setService] = useState(params.get('service') ?? '')
   const ready = Boolean(site.formEndpoint || site.email)
+  const direct = !site.formEndpoint && Boolean(site.email)
 
   useEffect(() => {
     const next = params.get('service')
@@ -63,22 +64,27 @@ export default function Enquiry() {
     )
   }
 
+  const describedBy = (name: string) => (errors[name] ? `${name}-error` : undefined)
+  const successMessage = site.formEndpoint
+    ? 'Thanks. Your enquiry was sent.'
+    : `Your email app should be opening now. If it does not, email us at ${site.email}.`
+
   return (
     <form onSubmit={submit} noValidate className="mt-6 space-y-4">
       {!ready && (
         <p role="status" className="rounded-2xl bg-amber-50 p-3 text-sm text-amber-950">
-          Enquiries can't be sent yet: no form endpoint or company email is configured. Set <code>formEndpoint</code> or <code>email</code> in{' '}
-          <code>src/config/site.ts</code>.
+          Enquiries can&apos;t be sent yet: no form endpoint or company email is configured. Set{' '}
+          <code>formEndpoint</code> or <code>email</code> in <code>src/config/site.ts</code>.
         </p>
       )}
       {state === 'sent' && (
         <p role="status" className="rounded-2xl bg-green-50 p-3 text-sm text-green-900">
-          Thanks. Your enquiry was delivered.
+          {successMessage}
         </p>
       )}
       {state === 'error' && (
         <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm text-red-800">
-          We couldn't send your enquiry. Check your connection and try again.
+          We couldn&apos;t send your enquiry. Check your connection and try again.
         </p>
       )}
 
@@ -91,9 +97,11 @@ export default function Enquiry() {
             id="name"
             name="name"
             autoComplete="name"
+            required
+            aria-required="true"
             className={`${field} ${errors.name ? fieldError : ''}`}
-            aria-describedby="name-error"
-            aria-invalid={!!errors.name}
+            aria-describedby={describedBy('name')}
+            aria-invalid={Boolean(errors.name)}
           />
           <ErrorText name="name" />
         </div>
@@ -106,9 +114,11 @@ export default function Enquiry() {
             name="email"
             type="email"
             autoComplete="email"
+            required
+            aria-required="true"
             className={`${field} ${errors.email ? fieldError : ''}`}
-            aria-describedby="email-error"
-            aria-invalid={!!errors.email}
+            aria-describedby={describedBy('email')}
+            aria-invalid={Boolean(errors.email)}
           />
           <ErrorText name="email" />
         </div>
@@ -146,7 +156,14 @@ export default function Enquiry() {
         <label htmlFor="budget" className="block text-sm font-semibold text-ink">
           Project budget (optional)
         </label>
-        <input id="budget" name="budget" className={field} />
+        <select id="budget" name="budget" className={field} defaultValue="">
+          <option value="">Not sure yet</option>
+          <option>Under $10,000</option>
+          <option>$10,000 — $50,000</option>
+          <option>$50,000 — $100,000</option>
+          <option>$100,000+</option>
+          <option>Let&apos;s discuss</option>
+        </select>
       </div>
       <div>
         <label htmlFor="message" className="block text-sm font-semibold text-ink">
@@ -156,9 +173,11 @@ export default function Enquiry() {
           id="message"
           name="message"
           rows={5}
+          required
+          aria-required="true"
           className={`${field} ${errors.message ? fieldError : ''}`}
-          aria-describedby="message-error"
-          aria-invalid={!!errors.message}
+          aria-describedby={describedBy('message')}
+          aria-invalid={Boolean(errors.message)}
         />
         <ErrorText name="message" />
       </div>
@@ -171,11 +190,15 @@ export default function Enquiry() {
             type="checkbox"
             name="consent"
             value="yes"
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/25 accent-electric"
+            required
+            aria-required="true"
+            aria-describedby={describedBy('consent')}
+            aria-invalid={Boolean(errors.consent)}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/25 accent-navy-900"
           />
           <span>
             I agree to the{' '}
-            <Link to="/privacy" className="font-semibold text-electric-dark underline">
+            <Link to="/privacy" className="font-semibold text-navy-900 underline">
               privacy notice
             </Link>
             .
@@ -189,8 +212,15 @@ export default function Enquiry() {
         disabled={!ready || state === 'sending'}
         className={`${btnPrimary} disabled:cursor-not-allowed disabled:opacity-50`}
       >
-        {state === 'sending' ? 'Sending…' : 'Send enquiry'}
+        {state === 'sending'
+          ? 'Sending…'
+          : site.formEndpoint
+            ? 'Send enquiry'
+            : 'Open email draft'}
       </button>
+      <p className="text-[0.7rem] leading-relaxed text-slate-500">
+        We use your details only to respond to your enquiry. See our privacy policy for more information.
+      </p>
     </form>
   )
 }

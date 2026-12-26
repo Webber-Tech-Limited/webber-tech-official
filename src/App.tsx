@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import Privacy from './pages/Privacy'
 import Products from './pages/Products'
 import Services from './pages/Services'
+import { btnPrimaryLight } from './lib/classes'
 
 export default function App() {
   return (
@@ -20,11 +21,19 @@ export default function App() {
         <Route
           path="*"
           element={
-            <div className="px-5 py-24 text-center">
-              <h1 className="font-display text-4xl font-bold text-ink">Page not found</h1>
-              <Link to="/" className="mt-4 inline-block font-bold text-electric-dark underline">
-                Back home
-              </Link>
+            <div className="flex min-h-[70vh] items-center justify-center bg-paper px-5 py-24 sm:px-6">
+              <div className="max-w-xl text-center">
+                <p className="eyebrow text-navy-900/55">404</p>
+                <h1 className="mt-3 font-display text-4xl font-bold tracking-[-0.02em] text-ink sm:text-5xl">
+                  Page not found
+                </h1>
+                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                  The page you are looking for does not exist or has moved.
+                </p>
+                <Link to="/" className={`${btnPrimaryLight} mt-8`}>
+                  Back home
+                </Link>
+              </div>
             </div>
           }
         />

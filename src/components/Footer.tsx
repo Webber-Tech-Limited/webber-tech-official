@@ -1,91 +1,128 @@
 import { Link } from 'react-router-dom'
+import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import Logo from './Logo'
 import NavAnchor from './NavAnchor'
-import { contactItems, navItems, site, socialItems } from '../config/site'
+import { navItems, site, socialItems } from '../config/site'
 import { products } from '../data/products'
-
-function Fact({ label, value, href, external }: { label: string; value: string; href: string; external?: boolean }) {
-  const shown = value.trim()
-  return (
-    <li>
-      <span className="text-slate-400">{label}: </span>
-      {shown && href ? (
-        <a
-          href={href}
-          className="break-all hover:text-white"
-          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-        >
-          {shown.replace(/^https?:\/\//i, '').replace(/\/$/, '')}
-          {external ? <span className="sr-only"> (opens in a new tab)</span> : null}
-        </a>
-      ) : (
-        <span>{shown || 'To be added'}</span>
-      )}
-    </li>
-  )
-}
+import { services } from '../data/services'
+import { btnPrimary } from '../lib/classes'
 
 export default function Footer() {
+  const socials = socialItems().filter((item) => Boolean(item.href))
+
   return (
     <footer className="bg-navy-900 text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">{site.summary}</p>
-        </div>
-
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Navigate</h2>
-          <ul className="mt-4 space-y-2 text-sm">
-            {navItems.map((item) => (
-              <li key={item.id}>
-                <NavAnchor id={item.id} className="hover:text-white">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:py-20">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Link to="/" aria-label="Webber Tech home">
+              <Logo />
+            </Link>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-300">{site.summary}</p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {socials.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-white/70 transition-colors hover:border-gold/40 hover:text-gold"
+                >
                   {item.label}
-                </NavAnchor>
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h2 className="micro text-gold">Company</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <NavAnchor id={item.id} className="transition-colors hover:text-gold">
+                    {item.label}
+                  </NavAnchor>
+                </li>
+              ))}
+              <li>
+                <Link to="/privacy" className="transition-colors hover:text-gold">
+                  Privacy Policy
+                </Link>
               </li>
-            ))}
-            <li>
-              <Link to="/privacy" className="hover:text-white">
-                Privacy Policy
-              </Link>
-            </li>
-          </ul>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <h2 className="micro text-gold">Services</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {services.map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to={`/?service=${service.id}#enquiry`}
+                    className="transition-colors hover:text-gold"
+                  >
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <h2 className="micro text-gold">Products</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {products.map((product) => (
+                <li key={product.slug}>
+                  <NavAnchor id={`product-${product.slug}`} className="transition-colors hover:text-gold">
+                    {product.name}
+                  </NavAnchor>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Products</h2>
-          <ul className="mt-4 space-y-2 text-sm">
-            {products.map((product) => (
-              <li key={product.slug}>
-                <NavAnchor id={`product-${product.slug}`} className="hover:text-white">
-                  {product.name}
-                </NavAnchor>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-12 grid gap-8 border-t border-white/10 pt-8 md:grid-cols-[1.2fr_1fr] md:items-end">
+          <div>
+            <p className="micro text-gold">Start a project</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-2 block break-words font-display text-xl font-bold text-white transition-colors hover:text-gold sm:text-2xl"
+            >
+              {site.email}
+            </a>
+            <p className="mt-2 text-sm text-slate-400">
+              {site.phone} · {site.address}
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-4 md:items-end">
+            <NavAnchor id="contact" className={`${btnPrimary} !px-5 !py-3`}>
+              Start a project
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </NavAnchor>
+            <a
+              href="#home"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/50 transition-colors hover:text-white"
+            >
+              Back to top
+              <ArrowUp size={14} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-white">Contact</h2>
-          <ul className="mt-4 space-y-2 text-sm">
-            {contactItems().map((item) => (
-              <Fact key={item.label} label={item.label} value={item.value} href={item.href} />
-            ))}
-            {socialItems().map((item) => (
-              <Fact
-                key={item.label}
-                label={item.label}
-                value={item.value}
-                href={item.href}
-                external={item.href.startsWith('http')}
-              />
-            ))}
-          </ul>
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
+          <div className="flex flex-wrap gap-5">
+            <Link to="/privacy" className="transition-colors hover:text-white">
+              Privacy Policy
+            </Link>
+            <a href={`mailto:${site.email}`} className="transition-colors hover:text-white">
+              Contact
+            </a>
+          </div>
         </div>
       </div>
-      <p className="border-t border-white/10 px-5 py-4 text-center text-xs text-slate-400">
-        © {new Date().getFullYear()} {site.legalName}
-      </p>
     </footer>
   )
 }

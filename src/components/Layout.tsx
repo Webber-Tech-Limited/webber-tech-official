@@ -13,9 +13,13 @@ export default function Layout() {
     }
     const id = decodeURIComponent(location.hash.replace(/^#/, ''))
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const headerOffset = 96
     const timer = window.setTimeout(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-    }, 40)
+      const target = document.getElementById(id)
+      if (!target) return
+      const top = window.scrollY + target.getBoundingClientRect().top - headerOffset
+      window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
+    }, 60)
     return () => window.clearTimeout(timer)
   }, [location.pathname, location.hash])
 

@@ -4,6 +4,7 @@ import Contact from '../components/Contact'
 import Hero from '../components/Hero'
 import Products from '../components/Products'
 import Services from '../components/Services'
+import Why from '../components/Why'
 import { site } from '../config/site'
 import { useSeo } from '../hooks/useSeo'
 
@@ -18,7 +19,19 @@ export default function Home() {
       alternateName: site.name,
       description: site.description,
       foundingDate: site.established,
-      sameAs: [site.social.github, site.social.linkedin, site.social.x].filter(Boolean),
+      email: site.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Nairobi',
+        addressCountry: 'KE',
+      },
+      sameAs: [
+        site.social.github,
+        site.social.linkedin,
+        site.social.x,
+        site.social.instagram,
+        site.social.whatsapp,
+      ].filter(Boolean),
     }
     let script = document.getElementById('org-ld') as HTMLScriptElement | null
     if (!script) {
@@ -36,6 +49,7 @@ export default function Home() {
       <About />
       <Products />
       <Services />
+      <Why />
       <Contact />
     </>
   )

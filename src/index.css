@@ -5,44 +5,59 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
     overflow-x: clip;
+    text-rendering: optimizeLegibility;
   }
 
   :focus-visible {
-    outline: 3px solid #2f6bff;
-    outline-offset: 2px;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: #2f6bff;
-    color: white;
+    background: #c6a66b;
+    color: #0b1424;
   }
 
   [id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 6.5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
 @layer components {
+  .micro {
+    @apply text-[0.68rem] font-bold uppercase tracking-[0.18em];
+  }
+
+  .eyebrow {
+    @apply text-[0.7rem] font-bold uppercase tracking-[0.22em];
+  }
+
+  .gold-rule {
+    @apply h-px w-16 bg-gold;
+  }
+
   .tech-grid {
     background-image:
       linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(ellipse at 70% 45%, black 15%, transparent 72%);
-  }
-
-  .hatch {
-    background-color: #152036;
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgba(47, 107, 255, 0.18) 0 1px,
-      transparent 1px 12px
-    );
   }
 }
 
@@ -57,25 +72,105 @@
   }
 }
 
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 @keyframes spin-slow {
   to {
     transform: rotate(360deg);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero-in {
-    animation: rise 0.8s ease both;
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
   }
-  .spin-slow {
-    animation: spin-slow 56s linear infinite;
+  to {
+    opacity: 1;
+    transform: none;
   }
-  .hover-lift {
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-  }
-  .hover-lift:hover {
-    transform: translateY(-6px);
-  }
+}
+
+.hero-item {
+  opacity: 0;
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-item.d1 {
+  animation-delay: 0.08s;
+}
+
+.hero-item.d2 {
+  animation-delay: 0.18s;
+}
+
+.hero-item.d3 {
+  animation-delay: 0.28s;
+}
+
+.hero-item.d4 {
+  animation-delay: 0.38s;
+}
+
+.hero-visual {
+  opacity: 0;
+  animation: hero-rise 1s 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+
+.menu-in {
+  animation: menu-in 0.25s ease-out both;
+}
+
+.spin-slow {
+  animation: spin-slow 56s linear infinite;
+}
+
+.hover-lift {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -84,8 +179,17 @@
   *::after {
     animation: none !important;
     transition: none !important;
+    scroll-behavior: auto !important;
   }
+
   html {
     scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .hero-item,
+  .hero-visual {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
