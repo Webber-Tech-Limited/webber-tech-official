@@ -25,7 +25,7 @@ export const products: Product[] = [
     category: 'HealthTech',
     description:
       'A confidential, evidence-based mental health platform offering accessible assessments and guided wellbeing insights to help individuals understand and support their mental health.',
-    liveUrl: 'https://psyche-ed-mental-wellbeing.vercel.app/',
+    liveUrl: 'https://psyche-compass-wellbeing-path.vercel.app/',
     image: '/images/psyche-ed.jpg',
   },
   {
